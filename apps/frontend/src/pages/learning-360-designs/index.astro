@@ -225,19 +225,9 @@ const options = [
                     </div>
 
                     <div class="flex flex-col gap-2.5">
-                      <div class="flex flex-wrap items-center gap-2.5">
-                        <span
-                          class:list={[
-                            "font-secondary flex size-8 shrink-0 items-center justify-center rounded-full border-2 text-xs font-semibold",
-                            accents[pillar.accent].chip,
-                            accents[pillar.accent].border,
-                          ]}
-                        >
-                        </span>
-                        <h3 class="text-n-800 text-lg font-medium tracking-tight md:text-xl">
-                          {pillar.title}
-                        </h3>
-                      </div>
+                      <h3 class="text-n-800 text-lg font-medium tracking-tight md:text-xl">
+                        {pillar.title}
+                      </h3>
 
                       <p class="font-secondary text-n-500 max-w-3xl text-[13px] leading-relaxed md:text-sm">
                         {pillar.lead}
@@ -431,10 +421,6 @@ const options = [
                       class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent"
                       aria-hidden="true"
                     />
-                    <span
-                      class="font-secondary absolute top-3 left-3 flex size-8 items-center justify-center rounded-lg bg-white/95 text-xs font-semibold text-n-800"
-                    >
-                    </span>
 
                     <div class="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-4 md:p-5">
                       <span
@@ -506,13 +492,9 @@ const options = [
                       </span>
                     </div>
                     <div class="flex flex-col gap-2 p-5 md:p-6">
-                      <div class="flex items-center gap-3">
-                        <span class="font-secondary flex size-7 shrink-0 items-center justify-center rounded-full border border-n-200 text-[11px] font-semibold">
-                        </span>
-                        <h3 class="text-n-800 text-lg font-medium tracking-tight md:text-xl">
-                          {pillar.title}
-                        </h3>
-                      </div>
+                      <h3 class="text-n-800 text-lg font-medium tracking-tight md:text-xl">
+                        {pillar.title}
+                      </h3>
                       <div class="flex flex-wrap gap-1.5">
                         {pillar.items.map((item) => (
                           <span class="font-secondary rounded-md bg-n-100 px-2 py-1 text-[11px] text-n-600">
