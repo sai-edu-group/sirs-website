@@ -1,7 +1,7 @@
 // ENUMS //
 import { IMAGE_TYPES } from "@/enums/image.enum";
 
-const IMAGE_BASE_URL = "https://saicloudschool.in/myerp";
+const IMAGE_BASE_URL = "https://sirs.edu.in";
 
 /**
  * Generates a full URL for an image based on its path, filename, and type.
@@ -14,7 +14,7 @@ const IMAGE_BASE_URL = "https://saicloudschool.in/myerp";
  *
  * @example
  * generateImagePath("2025/12/22/2", "UNWIND 2025 (5).jpg", "gallery");
- * // "https://saicloudschool.in/myerp/uploads/gallery/2025/12/22/2/UNWIND%202025%20(5).jpg"
+ * // "https://sirs.edu.in/uploads/gallery/2025/12/22/2/UNWIND%202025%20(5).jpg"
  */
 export const generateImagePath = (
   imageName: string,
@@ -23,6 +23,17 @@ export const generateImagePath = (
 ): string => {
   // If Image Name not available then return empty string
   if (!imageName) return "";
+
+  // Absolute URLs are already complete.
+  if (/^https?:\/\//i.test(imageName)) {
+    return imageName;
+  }
+
+  // The new backend stores complete relative paths ("uploads/...") in the
+  // database. Use them as-is instead of prepending a type folder.
+  if (imageName.replace(/^\/+/, "").startsWith("uploads/")) {
+    return `${IMAGE_BASE_URL}/${imageName.replace(/^\/+/, "")}`;
+  }
 
   let finalPath = "";
 

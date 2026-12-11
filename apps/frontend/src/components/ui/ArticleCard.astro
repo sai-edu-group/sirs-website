@@ -34,6 +34,9 @@ const formattedDate = new Date(date).toLocaleDateString("en-GB", {
   month: "short",
   year: "numeric",
 });
+
+// Some news items have no featured image. Fall back to the site placeholder.
+const imageSrc = img || "/images/commitment.webp";
 ---
 
 <a href={href}>
@@ -43,7 +46,7 @@ const formattedDate = new Date(date).toLocaleDateString("en-GB", {
     <!-- Article image -->
     <div class="relative">
       <Image
-        src={img}
+        src={imageSrc}
         alt=""
         class={`scale-up-on-hover h-[215px] w-full lg:h-[276px] ${objectFit === "contain" ? "object-contain p-6" : "object-cover"}`}
         loading="lazy"
