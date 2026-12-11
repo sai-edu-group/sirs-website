@@ -1,181 +1,285 @@
-export interface MasterSchoolTable {
-  id: number;
-  school_name: string;
-  school_address: string;
-  status: string;
+import type { Generated } from "kysely";
+
+/**
+ * Kysely table types generated from `sirsedu_hppsirs.sql`.
+ *
+ * All tables use the `sirssitemig_` prefix. Date/time columns are returned as
+ * strings because the connection pool is configured with `dateStrings: true`.
+ */
+
+export interface SirssitemigAdmissionEnquiriesTable {
+  id: Generated<number>;
+  student_name: string;
+  father_name: string;
+  date_of_birth: string;
+  grade: string;
+  current_school: string;
+  city: string;
+  phone: string;
+  email: string;
+  hostel_facility: Generated<string>;
+  message: string | null;
+  lead_source: Generated<string>;
+  device_type: Generated<string>;
+  ip_address: string | null;
+  user_agent: string | null;
+  leadsquared_status: Generated<"sent" | "failed" | "pending">;
+  leadsquared_response: string | null;
+  created_at: Generated<string>;
 }
 
-export interface SisAwardsTable {
-  id: number;
-  awardname: string;
-  session_name: string;
-  awarddesc: string;
-  thumbnailimg: string | null;
-  status: number;
-  entrydate: Date;
-  awardrecdate: Date;
-  updatedate: Date;
+export interface SirssitemigBlogsTable {
+  id: Generated<number>;
+  title: string;
+  slug: string;
+  content: string | null;
+  excerpt: string | null;
+  featured_image: string | null;
+  gallery_images: string | null;
+  category: Generated<string | null>;
+  target_class: Generated<string | null>;
+  tags: string | null;
+  author: Generated<string>;
+  status: Generated<"published" | "draft" | "trash">;
+  views_count: Generated<number>;
+  published_at: string | null;
+  meta_title: string | null;
+  meta_description: string | null;
+  meta_keywords: string | null;
+  canonical_url: string | null;
+  og_title: string | null;
+  og_description: string | null;
+  og_image: string | null;
+  created_at: Generated<string | null>;
+  updated_at: Generated<string | null>;
 }
 
-export interface ResultCbseSisTable {
-  id: number;
-  session_name: string;
-  admno: string;
-  studname: string;
-  class_name: string;
-  studprofilepic: string | null;
-  percentage: string;
-  status: number;
-  entrydate: Date;
-  updatedate: Date;
+export interface SirssitemigBlogCategoriesTable {
+  id: Generated<number>;
+  name: string;
+  slug: string;
+  created_at: Generated<string | null>;
 }
 
-export interface ResultCareerSisTable {
-  id: number;
-  session_name: string | null;
-  admno: string | null;
-  studname: string | null;
-  class_name: string | null;
-  studprofilepic: string | null;
-  examname: string | null;
-  percentage: string | null;
-  schoolid: string | null;
-  status: number | null;
-  entrydate: Date | null;
-  updatedate: Date | null;
+export interface SirssitemigGalleryAlbumsTable {
+  id: Generated<number>;
+  title: string;
+  slug: string;
+  year: Generated<string>;
+  event_date: string | null;
+  cover_image: string | null;
+  description: string | null;
+  sort_order: Generated<number>;
+  status: Generated<"published" | "draft">;
+  created_at: Generated<string>;
+  updated_at: Generated<string>;
 }
 
-export interface MasterClassTable {
-  id: number;
-  class_name: string;
-  il_name: string;
-  cil_name: string;
-  principal_name: string;
-  boardid: string;
-  schoolid: string;
-  status: number;
-  entrydate: Date;
-  updatedate: Date;
+export interface SirssitemigGalleryPhotosTable {
+  id: Generated<number>;
+  album_id: number;
+  image_path: string;
+  thumbnail_path: string | null;
+  title: string | null;
+  caption: string | null;
+  sort_order: Generated<number>;
+  created_at: Generated<string>;
 }
 
-export interface WebSisPressreleaseTable {
-  id: number;
-  presstitle: string;
-  pressdate: Date;
-  presslink: string;
-  pressthumbnail: string;
-  pressimage: string;
-  entrydate: Date;
-  status: number;
-  updatedate: Date;
+export interface SirssitemigMediaTable {
+  id: Generated<number>;
+  filename: string;
+  original_name: string;
+  file_path: string;
+  file_url: string;
+  mime_type: string;
+  file_size: Generated<number>;
+  alt_text: string | null;
+  title: string | null;
+  created_at: Generated<string>;
 }
 
-export interface WebSisScouncilTable {
-  id: number;
-  session_name: string;
-  admno: string;
-  studname: string;
-  designation: string;
-  class_name: string;
-  studprofilepic: string | null;
-  countryname: string;
-  status: number;
-  sorting: number;
-  entrydate: Date;
-  updatedate: Date;
+export interface SirssitemigMenusTable {
+  id: Generated<number>;
+  name: string;
+  location_key: string;
+  description: string | null;
+  created_at: Generated<string>;
+  updated_at: Generated<string>;
 }
 
-export interface WebGlobalSaioneersTable {
-  id: number;
-  session_name: string;
-  admno: string;
-  studname: string | null;
-  univname: string;
-  studprofilepic: string | null;
-  countryname: string;
-  status: number;
-  entrydate: Date;
-  updatedate: Date;
+export interface SirssitemigMenuItemsTable {
+  id: Generated<number>;
+  menu_id: number;
+  parent_id: Generated<number>;
+  title: string;
+  url: Generated<string>;
+  page_id: number | null;
+  target: Generated<string>;
+  css_classes: string | null;
+  sort_order: Generated<number>;
+  created_at: Generated<string>;
 }
 
-export interface SisWebGalleryTable {
-  gallery_id: number;
-  gallery_title: string;
-  gallery_sub_title: string;
-  gallery_thumbnail: string;
-  gallery_year: number;
-  gallery_photo_path: string;
-  gallery_photo: string;
-  gallery_status: number;
-  created_by: number;
-  created_on: Date;
+export interface SirssitemigNewsCategoriesTable {
+  id: Generated<number>;
+  name: string;
+  slug: string;
+  created_at: Generated<string>;
 }
 
-export interface SisBlogsTable {
-  blog_id: number;
-  blog_title: string;
-  blog_details: string;
-  blog_thumbnail: string;
-  blog_banner: string;
-  blog_category: number;
-  blog_photo_path: string;
-  blog_photo: string;
-  blog_status: number;
-  created_by: number;
-  created_on: Date;
+export interface SirssitemigNewsEventsTable {
+  id: Generated<number>;
+  title: string;
+  slug: string;
+  content: string | null;
+  excerpt: string | null;
+  featured_image: string | null;
+  banner_image: string | null;
+  gallery_images: string | null;
+  category: Generated<string | null>;
+  author: Generated<string | null>;
+  status: Generated<"published" | "draft" | "trash">;
+  views_count: Generated<number>;
+  event_date: string | null;
+  published_at: string | null;
+  meta_title: string | null;
+  meta_description: string | null;
+  meta_keywords: string | null;
+  canonical_url: string | null;
+  og_title: string | null;
+  og_description: string | null;
+  og_image: string | null;
+  created_at: Generated<string>;
+  updated_at: Generated<string>;
 }
 
-export interface SisBlogCategoryTable {
-  category_id: number;
-  category_title: string;
-  category_status: number;
-  category_icon_path: string;
-  created_on: Date;
+export interface SirssitemigPagesTable {
+  id: Generated<number>;
+  title: string;
+  slug: string;
+  content: string | null;
+  content_heading: string | null;
+  accordions_json: string | null;
+  excerpt: string | null;
+  featured_image: string | null;
+  photo_caption_1: string | null;
+  photo_caption_2: string | null;
+  banner_image: string | null;
+  template: Generated<string>;
+  parent_id: number | null;
+  menu_order: Generated<number>;
+  status: Generated<"published" | "draft" | "trash">;
+  meta_title: string | null;
+  meta_description: string | null;
+  meta_keywords: string | null;
+  canonical_url: string | null;
+  robots_meta: Generated<string>;
+  schema_json: string | null;
+  og_title: string | null;
+  og_description: string | null;
+  og_image: string | null;
+  header_scripts: string | null;
+  body_scripts: string | null;
+  footer_scripts: string | null;
+  published_at: string | null;
+  created_at: Generated<string>;
+  updated_at: Generated<string>;
+  website_url: string | null;
+  virtual_tour_url: string | null;
 }
 
-export interface SisWebYearTable {
-  year_id: number;
-  year_title: string | null;
-  year_thumbnail: string | null;
-  year_category: number | null;
-  year_photo_path: string | null;
-  year_status: number | null;
-  created_by: number | null;
-  created_on: Date;
+export interface SirssitemigPartnerLogosTable {
+  id: Generated<number>;
+  title: string;
+  category: Generated<"affiliations" | "learning" | "global">;
+  logo_image: string;
+  website_url: string | null;
+  sort_order: Generated<number>;
+  status: Generated<"active" | "inactive">;
+  created_at: Generated<string | null>;
+  updated_at: Generated<string | null>;
 }
 
-export interface MasterSessionTable {
-  id: number;
-  session_name: string | null;
-  session_startdate: Date | null;
-  session_enddate: Date | null;
-  schoolid: string | null;
-  status: number | null;
-  entrydate: Date | null;
-  updatedate: Date | null;
+export interface SirssitemigSaioneersTable {
+  id: Generated<number>;
+  name: string;
+  university: Generated<string>;
+  photo_image: string;
+  sort_order: Generated<number>;
+  status: Generated<"active" | "inactive">;
+  created_at: Generated<string>;
+  updated_at: Generated<string>;
 }
 
-export interface MasterCareerExamTable {
-  id: number;
-  career_exam_name: string | null;
-  status: number | null;
-  entrydate: Date | null;
-  updatedate: Date | null;
+export interface SirssitemigSettingsTable {
+  id: Generated<number>;
+  setting_key: string;
+  setting_value: string | null;
+  setting_group: Generated<string>;
+  updated_at: Generated<string>;
+}
+
+export interface SirssitemigStudentCouncilTable {
+  id: Generated<number>;
+  academic_year: string;
+  name: string;
+  role: Generated<string>;
+  photo_image: Generated<string>;
+  sort_order: Generated<number>;
+  status: Generated<"active" | "inactive">;
+  created_at: Generated<string>;
+  updated_at: Generated<string>;
+}
+
+export interface SirssitemigStudentCouncilYearsTable {
+  id: Generated<number>;
+  year_name: string;
+  is_active: Generated<number>;
+  sort_order: Generated<number>;
+  created_at: Generated<string>;
+}
+
+export interface SirssitemigTemplatesTable {
+  id: Generated<number>;
+  slug: string;
+  name: string;
+  file_name: string;
+  description: string | null;
+  is_active: Generated<number>;
+  created_at: Generated<string>;
+}
+
+export interface SirssitemigUsersTable {
+  id: Generated<number>;
+  username: string;
+  email: string;
+  password_hash: string;
+  display_name: Generated<string>;
+  role: Generated<string>;
+  status: Generated<"active" | "inactive">;
+  last_login: string | null;
+  created_at: Generated<string>;
+  updated_at: Generated<string>;
 }
 
 export interface Database {
-  master_school: MasterSchoolTable;
-  sis_awards: SisAwardsTable;
-  result_cbse_sis: ResultCbseSisTable;
-  result_career_sis: ResultCareerSisTable;
-  master_class: MasterClassTable;
-  web_sis_pressrelease: WebSisPressreleaseTable;
-  web_sis_scouncil: WebSisScouncilTable;
-  web_global_saioneers: WebGlobalSaioneersTable;
-  sis_web_gallery: SisWebGalleryTable;
-  sis_blog: SisBlogsTable;
-  blog_category: SisBlogCategoryTable;
-  sis_web_year: SisWebYearTable;
-  master_session: MasterSessionTable;
-  master_careerexam: MasterCareerExamTable;
+  sirssitemig_admission_enquiries: SirssitemigAdmissionEnquiriesTable;
+  sirssitemig_blogs: SirssitemigBlogsTable;
+  sirssitemig_blog_categories: SirssitemigBlogCategoriesTable;
+  sirssitemig_gallery_albums: SirssitemigGalleryAlbumsTable;
+  sirssitemig_gallery_photos: SirssitemigGalleryPhotosTable;
+  sirssitemig_media: SirssitemigMediaTable;
+  sirssitemig_menus: SirssitemigMenusTable;
+  sirssitemig_menu_items: SirssitemigMenuItemsTable;
+  sirssitemig_news_categories: SirssitemigNewsCategoriesTable;
+  sirssitemig_news_events: SirssitemigNewsEventsTable;
+  sirssitemig_pages: SirssitemigPagesTable;
+  sirssitemig_partner_logos: SirssitemigPartnerLogosTable;
+  sirssitemig_saioneers: SirssitemigSaioneersTable;
+  sirssitemig_settings: SirssitemigSettingsTable;
+  sirssitemig_student_council: SirssitemigStudentCouncilTable;
+  sirssitemig_student_council_years: SirssitemigStudentCouncilYearsTable;
+  sirssitemig_templates: SirssitemigTemplatesTable;
+  sirssitemig_users: SirssitemigUsersTable;
 }
